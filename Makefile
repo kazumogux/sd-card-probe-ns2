@@ -17,6 +17,9 @@ include $(DEVKITPRO)/libounce/switch2_rules
 # INCLUDES is a list of directories containing header files
 #---------------------------------------------------------------------------------
 TARGET		:=	sd-card-probe
+APP_TITLE	:=	SDCardProbe
+APP_AUTHOR	:=	kazumogux
+APP_VERSION	:=	1.2.0
 BUILD		:=	build
 SOURCES		:=	source
 DATA		:=	data

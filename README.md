@@ -1,5 +1,7 @@
 # SDCardProbe
 
+![SDCardProbe icon](icon.jpg)
+
 [English README](README.en.md)
 
 Nintendo Switch 2（kaiHEN 環境）用の microSD カード診断ツールです。
@@ -55,6 +57,11 @@ devkitPro + ounce-devkit（libounce）が必要です。
 export DEVKITPRO=<path to devkitPro>
 make
 ```
+
+## 更新履歴
+
+- **v1.2.0**（正式リリース）: アプリアイコンを追加（hbmenu に表示）。hbmenu の表示名・作者・バージョン（SDCardProbe / kazumogux / 1.2.0）を設定。英語キーボード案内の実機確認済み
+- **v1.1**（プレリリース）: キーボード案内文の日本語／英語切り替え、ランダム応答の表示ブロック追加
 
 ## 謝辞
 
