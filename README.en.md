@@ -4,7 +4,7 @@
 
 [Japanese README](README.md)
 
-A microSD card diagnostic tool for Nintendo Switch 2 (kaiHEN environment).
+A microSD card speed measurement tool for Nintendo Switch 2 (kaiHEN environment).
 This is an SD-only build: it does not read any console information.
 
 ## What it measures
