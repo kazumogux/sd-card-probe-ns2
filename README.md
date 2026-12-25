@@ -4,7 +4,7 @@
 
 [English README](README.en.md)
 
-Nintendo Switch 2（kaiHEN 環境）用の microSD カード診断ツールです。
+Nintendo Switch 2（kaiHEN 環境）用の microSD カード速度計測ツールです。
 本体情報は一切読まない、SD カード専用のビルドです。
 
 ## 測れるもの
