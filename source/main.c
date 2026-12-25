@@ -1,8 +1,10 @@
-// SDCardProbe v1.1 -- SD-card-test-only build of ConsoleInfoProbe
+// SDCardProbe v1.2 -- SD-card-test-only build of ConsoleInfoProbe
 // v3.2. (v1.1: keyboard guide text follows the console language,
 // the "[9]" section number was dropped from the heading, and the
 // random-read result is printed as its own response block with a
-// boot-rate reference line. See DESIGN.md, "SD専用版 v1.1変更点".)
+// boot-rate reference line. See DESIGN.md, "SD専用版 v1.1変更点".
+// v1.2: hbmenu icon added (icon.jpg); no functional changes.
+// See DESIGN.md, "SD専用版 v1.2変更点".)
 //
 // Kazuma runs a same-console card-swap experiment (licensed Samsung
 // vs Hi-Disk on the Zelda unit) to test whether the SD card affects
@@ -756,7 +758,7 @@ int main(int argc, char **argv) {
 
     g_log = fopen(g_logPath, "w");
 
-    P("SDCardProbe v1.1 (SD-only build of ConsoleInfoProbe v3.2; own-folder writes: log, card.txt, one bench file deleted after use)\n");
+    P("SDCardProbe v1.2 (SD-only build of ConsoleInfoProbe v3.2; own-folder writes: log, card.txt, one bench file deleted after use)\n");
     P("============================\n");
     // The card label and the log file name are shown on screen only.
     // The log header does not repeat them: the label lives in the
