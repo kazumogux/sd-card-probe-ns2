@@ -22,6 +22,24 @@ Nintendo Switch 2（kaiHEN 環境）用の microSD カード診断ツールで�
 4. 結果は画面（十字キー / L・R でスクロール表示）と、自分のフォルダ内のログファイル `SDCardProbe_YYYYMMDD-HHMMSS_<カード名>_<容量GiB>.log` に出力されます
 5. `+` ボタンで終了します
 
+## スクリーンショット
+
+hbmenu での表示（アイコン・表示名・作者・バージョン）
+
+![hbmenu](docs/screenshot-hbmenu.jpg)
+
+カード名の入力（起動時にキーボードで入力）
+
+![カード名入力](docs/screenshot-keyboard-input.jpg)
+
+測定結果の画面
+
+![測定結果](docs/screenshot-result.jpg)
+
+英語環境での入力案内（本体言語で日本語／英語が切り替わります）
+
+![英語キーボード](docs/screenshot-keyboard-en.jpg)
+
 ## kaiHEN 起動率との関係（2026-12-24 の検証結果）
 
 Civ7 経由の kaiHEN 起動率と SD カードの関係を実測したところ、**ランダム読みの平均応答時間と起動率に相関の傾向**が見られました。

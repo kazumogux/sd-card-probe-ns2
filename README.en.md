@@ -22,6 +22,24 @@ This is an SD-only build: it does not read any console information.
 4. Results are shown on screen (scrollable with the D-pad / L / R) and written to a log file `SDCardProbe_YYYYMMDD-HHMMSS_<label>_<total GiB>.log` in its own folder
 5. Press `+` to exit
 
+## Screenshots
+
+In hbmenu (icon, title, author, version)
+
+![hbmenu](docs/screenshot-hbmenu.jpg)
+
+Entering the card name (software keyboard at startup)
+
+![Card name input](docs/screenshot-keyboard-input.jpg)
+
+Result screen
+
+![Result](docs/screenshot-result.jpg)
+
+Input guide in English (the guide switches Japanese/English by console language)
+
+![English keyboard](docs/screenshot-keyboard-en.jpg)
+
 ## Relation to kaiHEN boot rate (test results, 2026-12-24)
 
 In hands-on testing of the kaiHEN boot rate via Civ 7 against several SD cards, the **average random read response time showed a tendency to correlate with the boot success rate**.
