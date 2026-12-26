@@ -18,11 +18,36 @@ This is an SD-only build: it does not read any console information.
 
 1. Extract the release zip to the root of your SD card (this places `switch/sd-card-probe/sd-card-probe.nro`)
 2. Launch SDCardProbe from hbmenu
-3. Enter the card name / brand with the software keyboard (the guide text is shown in Japanese when the system language is Japanese, and in English otherwise. Your entry is saved to `card.txt` and used as the default next time)
-4. Results are shown on screen (scrollable with the D-pad / L / R) and written to a log file `SDCardProbe_YYYYMMDD-HHMMSS_<label>_<total GiB>.log` in its own folder
-5. Press `+` to exit
+3. Enter the card name / brand with the software keyboard (both keyboard guide and UI switch automatically to Japanese on Japanese consoles and English otherwise. Your entry is saved to `card.txt` and used as the default next time)
+4. Watch live step progress and real-time speed / latency waveforms during measurement
+5. Review the graphical result dashboard, and check the log file `SDCardProbe_YYYYMMDD-HHMMSS_<label>_<total GiB>.log` in its own folder (format is 100% compatible with v1.x)
+
+### Controls (Result Screen)
+
+- `L` / `R` (or touch): Switch between **Dashboard** and **Raw Log**
+- `Up` / `Down`, `ZL` / `ZR` (Raw Log tab): Scroll and page through log lines
+- `Y`: Re-run benchmark with the current card label
+- `X`: Change card label via keyboard and re-run
+- `-`: Toggle Japanese / English UI
+- `+`: Exit
 
 ## Screenshots
+
+Dashboard (English example)
+
+![English Dashboard](docs/screenshot-v2-dashboard-en.png)
+
+Dashboard (Japanese / Good card example)
+
+![Japanese Dashboard](docs/screenshot-v2-dashboard-ja.png)
+
+Live waveform during measurement
+
+![Live Progress](docs/screenshot-v2-progress-ja.png)
+
+Raw log viewer
+
+![Raw Log](docs/screenshot-v2-rawlog-ja.png)
 
 In hbmenu (icon, title, author, version)
 
@@ -31,14 +56,6 @@ In hbmenu (icon, title, author, version)
 Entering the card name (software keyboard at startup)
 
 ![Card name input](docs/screenshot-keyboard-input.jpg)
-
-Result screen
-
-![Result](docs/screenshot-result.jpg)
-
-Input guide in English (the guide switches Japanese/English by console language)
-
-![English keyboard](docs/screenshot-keyboard-en.jpg)
 
 ## Relation to kaiHEN boot rate (test results, 2026-12-24)
 
@@ -55,7 +72,7 @@ In hands-on testing of the kaiHEN boot rate via Civ 7 against several SD cards, 
 
 ## Safety
 
-- The only write is to a bench file (256 MiB) inside its own folder, and the file is always deleted automatically after measurement, whether the test succeeds or fails.
+- Writes only occur inside its own folder (`bench.tmp` 256 MiB, log file, `card.txt`), and the bench file is always deleted automatically after measurement, whether the test succeeds, fails, or is aborted.
 - It never writes to console settings, save data, or system data (verified by a symbol check: no console-data write APIs are linked).
 
 ## What it cannot measure
@@ -69,15 +86,23 @@ No userland API exists for the following, so they cannot be obtained:
 
 ## Building
 
-Requires devkitPro + ounce-devkit (libounce).
+Requires devkitPro + ounce-devkit (libounce). No extra portlibs (such as SDL2) are required; rendering uses libnx's standard framebuffer plus bundled RomFS fonts (`-lnx -lm` only).
 
 ```sh
 export DEVKITPRO=<path to devkitPro>
 make
 ```
 
+Desktop UI preview generator on Linux (zero extra dependencies, plain `cc`):
+
+```sh
+./desktop.sh
+./sd-card-probe-preview --preview ./preview_out
+```
+
 ## Changelog
 
+- **v2.0.0**: Full graphical UI (1280x720 dark-navy & cyan theme, arc speedometer gauge, kaiHEN boot-rate tendency badge, latency distribution histogram, live measurement progress & waveform, raw log viewer tab, re-run / rename card, automatic & toggleable Japanese/English UI, touch support). Measurement logic, log format, and safety policy remain 100% compatible with v1.2.0
 - **v1.2.0** (first full release): added the app icon (shown in hbmenu); set the hbmenu title / author / version (SDCardProbe / kazumogux / 1.2.0); English keyboard guide verified on real hardware
 - **v1.1** (pre-release): keyboard guide switches Japanese/English by console language; added the random-response block in the log
 
@@ -86,6 +111,10 @@ make
 - The developers of libnx / ounce-devkit (libounce)
 - Niwatchi-san, for providing validation data
 
-## License
+## License & Third-Party Assets
 
-GPL-2.0 (see [LICENSE](LICENSE))
+Core code is licensed under GPL-2.0 (see [LICENSE](LICENSE)). Bundled assets (licenses in `vendor/`):
+
+- `stb_truetype.h` (Public Domain / MIT)
+- `romfs/Outfit.ttf` (SIL Open Font License 1.1, `vendor/OUTFIT-LICENSE`)
+- `romfs/ipagp.ttf` (IPA Font License v1.0, `vendor/IPA-FONT-LICENSE`)
