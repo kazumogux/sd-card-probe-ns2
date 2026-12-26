@@ -33,6 +33,18 @@ Nintendo Switch 2（kaiHEN 環境）用の microSD カード速度計測ツー�
 
 ## スクリーンショット
 
+ダッシュボード（実機、v2.0.0）
+
+![ダッシュボード実機](docs/screenshot-v2-dashboard-live.jpg)
+
+ランダム読み測定中（実機）
+
+![ランダム測定中](docs/screenshot-v2-random-live.jpg)
+
+シーケンシャル読み測定中（実機）
+
+![シーケンシャル測定中](docs/screenshot-v2-seqread-live.jpg)
+
 ダッシュボード（日本語／良好カード例）
 
 ![ダッシュボード](docs/screenshot-v2-dashboard-ja.png)

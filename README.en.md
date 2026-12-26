@@ -33,6 +33,18 @@ This is an SD-only build: it does not read any console information.
 
 ## Screenshots
 
+Dashboard on real hardware (v2.0.0)
+
+![Dashboard on hardware](docs/screenshot-v2-dashboard-live.jpg)
+
+Measuring random read (on hardware)
+
+![Random read measuring](docs/screenshot-v2-random-live.jpg)
+
+Measuring sequential read (on hardware)
+
+![Sequential read measuring](docs/screenshot-v2-seqread-live.jpg)
+
 Dashboard (English example)
 
 ![English Dashboard](docs/screenshot-v2-dashboard-en.png)
